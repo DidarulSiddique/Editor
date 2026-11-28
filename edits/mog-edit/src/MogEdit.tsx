@@ -7,6 +7,7 @@ import "@fontsource/inter/800.css";
 import "@fontsource/inter/900.css";
 import "@fontsource/jetbrains-mono/600.css";
 import React from "react";
+import EYES from "./marlon_eyes.json";
 import { AbsoluteFill, Audio, Easing, Freeze, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 
 export const TOTAL = 523;
@@ -58,13 +59,12 @@ const Photo: React.FC<{ src: string; grade?: string; push?: [number, number]; n:
   );
 };
 
-const DARK = "brightness(0.36) contrast(1.6) saturate(0.4)";
-const WARM = "sepia(0.5) saturate(1.5) brightness(0.64) contrast(1.32) hue-rotate(-8deg)";
-const NIGHT = "brightness(0.42) contrast(1.45) saturate(0.55)";
-const NIGHT_TINT = "linear-gradient(rgba(8,16,34,0.28), rgba(8,16,34,0.28))";
+const DARK = "brightness(0.62) contrast(1.3) saturate(0.55)";
+const WARM = "sepia(0.42) saturate(1.4) brightness(0.86) contrast(1.18) hue-rotate(-8deg)";
+const NIGHT = "brightness(0.78) contrast(1.2) saturate(0.8)";
+const NIGHT_TINT = "linear-gradient(rgba(8,16,34,0.14), rgba(8,16,34,0.14))";
 
 // ---- the starter: the 9 s clip with Marlon composited behind the friend (work/composite.py) ----
-const MOG = { x: 0, y: 0 }; // label centre is set below from Marlon's head
 const Starter: React.FC = () => {
   const f = useCurrentFrame();
   const t = interpolate(f, [228, 236], [0, 1], { ...clamp, easing: out });
@@ -72,18 +72,22 @@ const Starter: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: hand(f, 1.3, 5, 0.3) + " scale(1.025)" }}>
         <OffthreadVideo src={staticFile("starter_comp.mp4")} muted style={{ position: "absolute", left: -LBL.cropX * (SQ / LBL.cropW), top: 0, width: 720 * (SQ / LBL.cropW), height: 480 * (SQ / LBL.cropW), filter: "contrast(1.06) saturate(1.06)" }} />
+        {t > 0 && (() => {
+          // the bar sits across Marlon's eyes and follows them (track from work/composite.py); nudged right of the eye
+          // midpoint so it clears the phone crop (x ≥ 110) while still covering both eyes
+          const [ex, ey] = EYES[Math.min(f, EYES.length - 1)], k = SQ / LBL.cropW;
+          return (
+            <div style={{ position: "absolute", left: (ex - LBL.cropX) * k + LBL.dx, top: ey * k, transform: `translate(-50%, -50%) scale(${1.35 - 0.35 * t})`, opacity: t,
+              background: "#0a0a0a", padding: "11px 18px 13px", borderRadius: 4, fontFamily: "Inter", fontWeight: 900, fontSize: 58, letterSpacing: 1, color: "#e8141c", lineHeight: 1.1, whiteSpace: "nowrap" }}>
+              MOGGED
+            </div>
+          );
+        })()}
       </AbsoluteFill>
-      {t > 0 && (
-        <div style={{ position: "absolute", left: LBL.cx, top: LBL.cy, transform: `translate(-50%, -50%) scale(${1.35 - 0.35 * t})`, opacity: t,
-          background: "#0a0a0a", padding: "4px 18px 6px", borderRadius: 4, fontFamily: "Inter", fontWeight: 900, fontSize: 66, letterSpacing: 1, color: "#e8141c", lineHeight: 1.1 }}>
-          MOGGED
-        </div>
-      )}
     </AbsoluteFill>
   );
 };
-const LBL = { cropX: 180, cropW: 400, cx: 286, cy: 246 };
-void MOG;
+const LBL = { cropX: 180, cropW: 400, dx: 46 };
 
 // ---- facial analysis (11.10–13.00 s) ----
 const CY = "#2fb4ff";
@@ -186,23 +190,23 @@ export const MogEdit: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       <div style={{ position: "absolute", left: 0, top: TOP, width: SQ, height: SQ, overflow: "hidden", background: "#000" }}>
         <Seq k="starter"><Starter /></Seq>
-        <Seq k="dark"><Clip src="clip.mp4" from={1.6} x={225} y={20} w={300} grade={DARK} n={len("dark")} seed={2} push={[1.0, 1.07]} vig={0.85} tint={NIGHT_TINT} /></Seq>
-        <Seq k="a"><Clip src="clip.mp4" from={4.8} x={240} y={50} w={300} grade={WARM} n={len("a")} seed={3} vig={0.85} /></Seq>
-        <Seq k="b"><Clip src="clip.mp4" from={6.2} x={240} y={50} w={300} grade={WARM} n={len("b")} seed={4} vig={0.85} /></Seq>
-        <Seq k="c"><Clip src="clip.mp4" from={3.0} x={230} y={25} w={300} grade={WARM} n={len("c")} seed={5} vig={0.85} /></Seq>
+        <Seq k="dark"><Clip src="clip.mp4" from={1.6} x={225} y={20} w={300} grade={DARK} n={len("dark")} seed={2} push={[1.0, 1.07]} vig={0.55} tint={NIGHT_TINT} /></Seq>
+        <Seq k="a"><Clip src="clip.mp4" from={4.8} x={240} y={50} w={300} grade={WARM} n={len("a")} seed={3} vig={0.55} /></Seq>
+        <Seq k="b"><Clip src="clip.mp4" from={6.2} x={240} y={50} w={300} grade={WARM} n={len("b")} seed={4} vig={0.55} /></Seq>
+        <Seq k="c"><Clip src="clip.mp4" from={3.0} x={230} y={25} w={300} grade={WARM} n={len("c")} seed={5} vig={0.55} /></Seq>
         <Seq k="scan"><Scan /></Seq>
-        <Seq k="drink"><Photo src="drink.jpg" grade="brightness(0.78) contrast(1.18) saturate(1.1) sepia(0.18)" n={len("drink")} seed={6} vig={0.6} /></Seq>
+        <Seq k="drink"><Photo src="drink.jpg" grade="brightness(0.98) contrast(1.1) saturate(1.08) sepia(0.12)" n={len("drink")} seed={6} vig={0.35} /></Seq>
         <Seq k="besik">
           <Photo src="" n={len("besik")} seed={7} vig={0.55} push={[1.02, 1.08]}>
-            <AbsoluteFill style={{ background: "radial-gradient(ellipse 55% 60% at 52% 40%, #3a3328 0%, #16130f 55%, #050505 100%)" }} />
-            <Img src={staticFile("besiktas.png")} style={{ position: "absolute", left: 230, top: -50, height: 1760, filter: "brightness(0.9) contrast(1.12) saturate(1.05)" }} />
+            <AbsoluteFill style={{ background: "radial-gradient(ellipse 55% 60% at 52% 40%, #6e6352 0%, #3a3228 55%, #15120e 100%)" }} />
+            <Img src={staticFile("besiktas.png")} style={{ position: "absolute", left: 230, top: -50, height: 1760, filter: "brightness(1.38) contrast(1.02) saturate(1.08)" }} />
           </Photo>
         </Seq>
-        <Seq k="d1"><Clip src="clip.mp4" from={7.0} x={265} y={50} w={300} grade={NIGHT} n={len("d1")} seed={8} vig={0.8} tint={NIGHT_TINT} /></Seq>
-        <Seq k="d2"><Photo src="stickerface.jpg" grade={NIGHT} n={len("d2")} seed={9} vig={0.8} tint={NIGHT_TINT} push={[1.06, 1.1]} /></Seq>
-        <Seq k="d3"><Clip src="clip.mp4" from={5.0} x={240} y={50} w={300} grade={NIGHT} n={len("d3")} seed={10} vig={0.8} tint={NIGHT_TINT} /></Seq>
-        <Seq k="d4"><Clip src="clip.mp4" from={0.15} x={250} y={0} w={320} grade={NIGHT} n={len("d4")} seed={11} vig={0.8} tint={NIGHT_TINT} /></Seq>
-        <Seq k="d5"><Clip src="clip.mp4" from={8.45} x={270} y={30} w={320} grade={NIGHT} n={len("d5")} seed={12} vig={0.8} tint={NIGHT_TINT} push={[1.0, 1.06]} /></Seq>
+        <Seq k="d1"><Clip src="clip.mp4" from={7.0} x={265} y={50} w={300} grade={NIGHT} n={len("d1")} seed={8} vig={0.5} tint={NIGHT_TINT} /></Seq>
+        <Seq k="d2"><Photo src="stickerface.jpg" grade={NIGHT} n={len("d2")} seed={9} vig={0.5} tint={NIGHT_TINT} push={[1.06, 1.1]} /></Seq>
+        <Seq k="d3"><Clip src="clip.mp4" from={5.0} x={240} y={50} w={300} grade={NIGHT} n={len("d3")} seed={10} vig={0.5} tint={NIGHT_TINT} /></Seq>
+        <Seq k="d4"><Clip src="clip.mp4" from={0.15} x={250} y={0} w={320} grade={NIGHT} n={len("d4")} seed={11} vig={0.5} tint={NIGHT_TINT} /></Seq>
+        <Seq k="d5"><Clip src="clip.mp4" from={8.45} x={270} y={30} w={320} grade={NIGHT} n={len("d5")} seed={12} vig={0.5} tint={NIGHT_TINT} push={[1.0, 1.06]} /></Seq>
         <AbsoluteFill style={{ background: "#000", opacity: fade }} />
       </div>
       <Audio src={staticFile("music.wav")} />

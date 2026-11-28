@@ -22,6 +22,14 @@ these rules override its defaults. Newest first.
   inside the sticker and use the photo full-bleed.
 - `prep-stills.sh` failed on `onnxruntime-node`'s CUDA download (404). Install with `--onnxruntime-node-install-cuda=skip`.
 - Credits: none. The reference's own instrumental is the soundtrack, so every hit lines up.
+- **v2 feedback: "photos are too dark, MOGGED has to be over Marlon's eyes".**
+  - I had copied the reference's crushed night grade (content luma ~15–25). This user wants faces clearly visible.
+    **Rule:** after the drop, keep content luma ≥ ~50 (the dark intro shot ~45), vignette ≤ 0.55, and lift dark source photos
+    (brightness ~1.3).
+  - The label is a censor bar across the mogged person's *eyes*, not a title above their head. **Rule:** copy where a
+    reference's label sits relative to the face, not just its style.
+  - `composite.py` writes `src/marlon_eyes.json` (the eye midpoint after sway, per frame). The bar lives inside the
+    handheld container and follows it. It sits 46 px right of the eye midpoint so it clears the phone crop and still covers both eyes.
 
 ## 2026-11-12 — Cleopatra v4d: "use this voiceover instead, speed it up if needed" (user's own ElevenLabs "Jon" read)
 - The supplied read was 75.7 s for a picture timed to a 67.2 s voice. It also stopped at "…in gold." and left out the closing line.
