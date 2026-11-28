@@ -3,6 +3,26 @@
 The user's ratings and the rules they taught. `/make-edit` reads this first;
 these rules override its defaults. Newest first.
 
+## 2026-11-28 — Mog edit (`edits/mog-edit/`): "exactly like the reference", friend's 9 s clip as the starter, Marlon photo as the one mogged
+- The reference is a 17.4 s TikTok playing in a centred 1080×1080 square on black. Structure:
+  - 0–8.2 s: a selfie clip, with a red MOGGED label on a black box over the other guy from 7.6 s.
+  - Cut to near-black on the drop, then three warm beat cuts (0.6 s at 99 BPM).
+  - A facial-analysis app UI: scan → landmarks → scramble → "Chad", with PSL/POTENTIAL/TOP boxes.
+  - Two candid shots, then five dark jump cuts fading out.
+  - Shot boundaries came from a per-frame difference scan, then a Remotion `S` table of frame ranges.
+- **Putting a person from a photo into someone's clip:**
+  - Composite at the *clip's* resolution, then upscale the result. Softness, grain and compression then match.
+  - Cut the clip's subject out of every frame (`cutout.js`, ~3 s per 720×480 frame) so the photo person stands *behind* them.
+  - Grade the photo to the room (flatter, warmer, side light), give it a soft wall shadow, and keep its crop edge ≥4 px
+    outside the frame.
+  - Give it a slow sway (±0.9°, ±1 px), or it reads as a sticker next to someone moving.
+- Crop a shirtless/adult reference photo at the chest when it shares a frame with a minor, and leave out the drink. Don't
+  reuse a real app's name from the reference UI: write "AI – Facial Analysis".
+- Sticker-style photos keep a white border after background removal. Erode the alpha by ~27 px and darken the rim, or crop
+  inside the sticker and use the photo full-bleed.
+- `prep-stills.sh` failed on `onnxruntime-node`'s CUDA download (404). Install with `--onnxruntime-node-install-cuda=skip`.
+- Credits: none. The reference's own instrumental is the soundtrack, so every hit lines up.
+
 ## 2026-11-12 — Cleopatra v4d: "use this voiceover instead, speed it up if needed" (user's own ElevenLabs "Jon" read)
 - The supplied read was 75.7 s for a picture timed to a 67.2 s voice. It also stopped at "…in gold." and left out the closing line.
   **Rule:** run ASR on a supplied voiceover against the script before anything else, and report missing or changed lines.

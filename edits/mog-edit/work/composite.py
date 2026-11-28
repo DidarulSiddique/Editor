@@ -9,7 +9,7 @@ os.makedirs(out, exist_ok=True)
 # Marlon: crop head + chest (stop above the lifted shirt), grade to the warm, soft room light
 M = Image.open(f"{D}/stills/marlon-cut.png").convert("RGBA")
 CROP_Y, FACE_X, FACE_W = 990, 521, 300          # in the 2x-upscaled photo
-FX, FW, BOTTOM = float(os.environ.get("FX", 268)), float(os.environ.get("FW", 96)), 400  # target in clip pixels
+FX, FW, BOTTOM = float(os.environ.get("FX", 268)), float(os.environ.get("FW", 96)), 404  # target in clip pixels (4 px below the crop so the sway never lifts his edge into view)
 s = FW / FACE_W
 M = M.crop((0, 0, M.width, CROP_Y)).resize((round(M.width * s), round(CROP_Y * s)), Image.LANCZOS)
 a = np.asarray(M).astype(np.float32) / 255
@@ -30,7 +30,11 @@ for f in range(f0, f1 + 1):
     dark = Image.new("RGBA", fr.size, (40, 28, 14, 0)); dark.putalpha(Image.new("L", fr.size, 0))
     shl = Image.new("L", fr.size, 0); shl.paste(sh, (mx - 14, my + 6)); shl = shl.point(lambda v: int(v * 0.30))
     dark.putalpha(shl); fr = Image.alpha_composite(fr, dark)
-    fr.alpha_composite(M, (mx, my))
+    k = f - f0  # a photo frozen for 8 s reads as a sticker: give Marlon a slow sway and breath
+    ang = 0.7 * np.sin(2 * np.pi * k / 96) + 0.25 * np.sin(2 * np.pi * k / 41)
+    dy = 0.9 * np.sin(2 * np.pi * k / 72 + 1.0)
+    Mf = M.rotate(ang, resample=Image.BICUBIC, center=(M.width * 0.42, M.height), translate=(0, dy))
+    fr.alpha_composite(Mf, (mx, my))
     mp = f"{D}/matte/f{f:04d}.png"
     if os.path.exists(mp):
         fg = Image.open(mp).convert("RGBA"); fr = Image.alpha_composite(fr, fg)
