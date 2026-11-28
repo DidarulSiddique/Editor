@@ -1,0 +1,19 @@
+{
+  "name": "mog-edit",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts MogEdit out/mog-edit-raw.mp4 --concurrency=4 --crf=16"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@remotion/cli": "^4.0.534",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.534"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

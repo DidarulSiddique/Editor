@@ -1,0 +1,13 @@
+node_modules/
+out/
+public/
+work/frames/
+work/matte/
+work/comp/
+work/test/
+work/src/
+work/stills/
+work/*.png
+work/*.jpg
+work/*.log
+work/stills_r/
