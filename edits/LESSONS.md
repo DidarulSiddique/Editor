@@ -3,6 +3,19 @@
 The user's ratings and the rules they taught. `/make-edit` reads this first;
 these rules override its defaults. Newest first.
 
+## 2026-11-29 — "Viktor" edit (`edits/mog-edit/src/Viktor.tsx`): second reference, "make it say Viktor instead of Marlon last year"
+- The reference (a 576×576 TikTok, 22.9 s before the end card) runs:
+  - "MARLON BEING A CHUD.." (white glow) over three framings.
+  - An inverted flash into a red neon "MARLON LAST YEAR." with a red streak glitch.
+  - A 6.7 s montage that repeats *exactly* (+228 frames). I found the repeat by matching frames; don't build it twice.
+  - Black lyric cards with a live waveform ("me / they / foamin'!", "full / of / bad / omens").
+  - The editor's signature card "platnum…" (@platnumxi): I replaced it with "viktor…". Never copy another creator's tag.
+- "Using the same clips" meant the friend's clips from the last edit. Marlon stays the chud and the montage is the friend.
+- The user sent 5 extra selfies for "the very fast photo change". Crop each to a face-centred square (eyes at ~40% height) so the
+  face stays put while the photos swap every 3 frames.
+- Lyric cards: the waveform spans ~17–83% of the width, the word sits in a gap in the middle, and spikes reach ~8% of the height.
+- Text over bright clothing: add a soft dark shadow under the white glow, or it disappears on white prints.
+
 ## 2026-11-28 — Mog edit (`edits/mog-edit/`): "exactly like the reference", friend's 9 s clip as the starter, Marlon photo as the one mogged
 - The reference is a 17.4 s TikTok playing in a centred 1080×1080 square on black. Structure:
   - 0–8.2 s: a selfie clip, with a red MOGGED label on a black box over the other guy from 7.6 s.
