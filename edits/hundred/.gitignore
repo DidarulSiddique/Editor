@@ -1,0 +1,9 @@
+node_modules/
+out/
+public/*.wav
+work/*.wav
+work/*.mp3
+work/stills/
+work/*.jpg
+work/*.png
+work/*.log
