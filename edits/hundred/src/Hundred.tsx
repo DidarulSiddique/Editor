@@ -62,7 +62,7 @@ const Hook: React.FC = () => {
   return (
     <AbsoluteFill>
       <Desert f={f} n={len("hook")} warm={ip(f, 77, 130, 0, 1)} />
-      <Title f={f} text={<>HE KILLED <R>100</R> PEOPLE.</>} />
+      <Title f={f} size={88} text={<>HE KILLED<br /><R>100</R> PEOPLE.</>} />
     </AbsoluteFill>
   );
 };
@@ -348,7 +348,7 @@ const Diagram: React.FC<{ f: number; draw: number }> = ({ f, draw }) => {
 };
 const Measure: React.FC = () => {
   const f = useCurrentFrame();
-  return <Cam f={f} n={len("measure")} z={[1.0, 1.04]}><Diagram f={f} draw={ip(f, 8, 44)} /></Cam>;
+  return <Cam f={f} n={len("measure")} z={[1.55, 1.62]} ox={51} oy={74}><Diagram f={f} draw={ip(f, 8, 44)} /></Cam>;
 };
 // "closer to the good land… by just a hand-span": zoom to his outstretched hand, past the midpoint
 const Span: React.FC = () => {
@@ -416,7 +416,7 @@ const End: React.FC = () => {
   return (
     <AbsoluteFill>
       <Desert f={f - n} n={len("hook")} />
-      <Title f={f} text={<>IT'S NEVER <R>TOO LATE.</R></>} />
+      <Title f={f} size={88} text={<>IT'S NEVER<br /><R>TOO LATE.</R></>} />
     </AbsoluteFill>
   );
 };

@@ -3,6 +3,24 @@
 The user's ratings and the rules they taught. `/make-edit` reads this first;
 these rules override its defaults. Newest first.
 
+## 2026-12-04 — "He killed 100 people… and Allah still forgave him" (`edits/hundred/`), silhouette style from an @outis.history reference
+- The reference style is flat vector: black silhouettes, one red cloak, big glowing discs on warm gradients, layered hills,
+  parchment, counters, small heavy-caps captions with red key words, and a big white title on key beats. Built straight in Remotion SVG
+  (`src/kit.tsx`: Man/Worshipper/Scholar/Candle/Palm/Town/Hills/Disc/Rays). Here code-drawn visuals *are* the style; the
+  "no procedural main visuals" rule is for realistic footage.
+- **Islamic content rules I applied without asking:**
+  - No faces on anyone.
+  - Angels only as light, never figures.
+  - The killing is shown as a raised sword and a candle going out.
+  - No instruments: wind, quill, candle, footsteps, low impacts, airy light.
+  - Check every line against the hadith texts (Bukhari 3470, Muslim 2766) and keep the notes in the storyboard.
+- Voice: vidIQ "Brian – Deep, Resonant and Comforting" read the 823-character script in one take (54.6 s, 28 credits).
+  Zipformer alignment caught every word. Cut each scene a few frames before the word it shows.
+- Make a big top title two lines (≤ ~14 characters per line at 88 px), or it overruns the phone crop.
+- **Loudness:** loudnorm alone, even plus `alimiter`, left +0.3 to +1.0 dBTP after AAC. `master.py` fixes it: gain to -14 LUFS, a
+  look-ahead limiter at 192 kHz with a -2 dBFS ceiling, and a 15 ms fade-in, because an impact on the very first sample made AAC
+  overshoot at 0.01 s. Result: -14.2 LUFS, -1.2 dBTP.
+
 ## 2026-11-29 — "Viktor" edit (`edits/mog-edit/src/Viktor.tsx`): second reference, "make it say Viktor instead of Marlon last year"
 - The reference (a 576×576 TikTok, 22.9 s before the end card) runs:
   - "MARLON BEING A CHUD.." (white glow) over three framings.
