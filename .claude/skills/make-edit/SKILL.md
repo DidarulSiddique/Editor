@@ -104,7 +104,9 @@ Render stills and a full contact sheet; review against the QA checklist:
 story readable with sound off, hook lands in 3 s, every beat has an image,
 text legible and inside safe zones, no frame where text is hidden by the
 subject, transitions on beats, `audiocheck.py` within targets. Fix, then
-render. Never send a render you have not looked at.
+render. Never send a render you have not looked at. Also run the user's
+nine-point creator checklist (`references/creator-guide.md`) on the script
+before the storyboard gate and on the render here.
 
 ### 8. Deliver and log
 Send the video, state plainly what is still weak, and ask for a score out
