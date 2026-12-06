@@ -48,3 +48,6 @@ fi
 mkdir -p "$HOME/.claude/skills"
 ln -sfn "$CLAUDE_PROJECT_DIR/gstack" "$HOME/.claude/skills/gstack"
 (cd "$HOME/.claude/skills/gstack" && ./setup --host claude --no-team --no-prefix </dev/null)
+
+# motion-design skill (.claude/skills/motion-design): its scripts need scipy and OpenCV. Not fatal if PyPI is unreachable.
+pip install -q scipy opencv-python-headless 2>/dev/null || echo "warning: could not install scipy/opencv for motion-design" >&2
